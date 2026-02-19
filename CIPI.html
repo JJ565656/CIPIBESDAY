@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Happy Birthday, Cipi</title>
+  <style>
+    :root{
+      --paper:#F7F3EE;
+      --ink:#2F2B2A;
+      --muted:#6E6764;
+      --card:#FFFFFFCC;
+      --line:#E7DED6;
+      --blush:#E7B7B0;
+      --sage:#BFCBBF;
+      --sky:#B9C8DA;
+      --shadow: 0 20px 50px rgba(25, 20, 18, .12);
+      --radius: 22px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      background:
+        radial-gradient(900px 700px at 15% 10%, rgba(231,183,176,.35), transparent 55%),
+        radial-gradient(900px 700px at 85% 15%, rgba(185,200,218,.35), transparent 55%),
+        radial-gradient(900px 700px at 50% 90%, rgba(191,203,191,.35), transparent 60%),
+        var(--paper);
+      color:var(--ink);
+      display:block;
+      min-height:100svh;
+      overflow-y:auto;
+      -webkit-overflow-scrolling: touch;
+      padding:16px;
+    }
+
+    .wrap{
+      width:min(560px, 100%);
+      margin: 0 auto;
+      padding-bottom: 24px;
+    }
+
+    .card{
+      background: var(--card);
+      border:1px solid rgba(231,222,214,.9);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+      overflow:hidden;
+    }
+
+    .header{
+      padding:18px 18px 10px;
+      border-bottom:1px solid var(--line);
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:14px;
+    }
+
+    .badge{
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      padding:7px 10px;
+      font-size:12px;
+      border:1px solid var(--line);
+      border-radius:999px;
+      color:var(--muted);
+      background:#ffffff80;
+      user-select:none;
+      white-space:nowrap;
+    }
+    .badge b{color:var(--ink)}
+
+    h1{
+      margin:4px 0 6px;
+      font-size:26px;
+      letter-spacing:-.2px;
+      line-height:1.12;
+    }
+    .sub{
+      margin:0;
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.45;
+    }
+    .body{
+      padding:16px 18px 18px;
+    }
+
+    .panel{
+      border:1px solid var(--line);
+      border-radius: 18px;
+      background:#ffffff8a;
+      padding:14px;
+      overflow:hidden;
+    }
+
+    .bar{
+      height:10px;
+      border-radius:999px;
+      background:#efe7e0;
+      border:1px solid #eadfd7;
+      overflow:hidden;
+    }
+    .bar > i{
+      display:block;
+      height:100%;
+      width:0%;
+      border-radius:999px;
+      background: linear-gradient(90deg, var(--blush), var(--sky), var(--sage));
+      transition: width .35s ease;
+    }
+
+    .row{
+      margin-top:10px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:10px;
+      font-size:12px;
+      color:var(--muted);
+    }
+    .row b{color:var(--ink)}
+
+    .log{
+      margin-top:12px;
+      display:grid;
+      gap:8px;
+      font-size:13px;
+      color:var(--ink);
+      max-height: 200px;
+      overflow:auto;
+      padding-right:6px;
+      scroll-behavior:smooth;
+    }
+
+    .line{
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+    }
+    .tag{
+      flex:0 0 auto;
+      font-size:11px;
+      padding:2px 8px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background:#fff;
+      color:var(--muted);
+      margin-top:1px;
+    }
+
+    .btn{
+      width:100%;
+      margin-top:12px;
+      border:none;
+      border-radius:16px;
+      padding:13px 14px;
+      font-weight:800;
+      font-size:15px;
+      background:#fff;
+      color:var(--ink);
+      border:1px solid var(--line);
+      cursor:pointer;
+      touch-action: manipulation;
+    }
+    .btn.primary{
+      background: linear-gradient(90deg, rgba(231,183,176,.9), rgba(185,200,218,.9));
+      border:1px solid rgba(231,222,214,.9);
+    }
+    .btn:active{transform: scale(.99)}
+
+    .btnrow{
+      display:flex;
+      gap:10px;
+      margin-top:10px;
+      flex-wrap:wrap;
+    }
+    .btnrow .btn{
+      width:auto;
+      flex:1 1 180px;
+      margin-top:0;
+    }
+
+    .hidden{display:none !important;}
+
+    .final{
+      margin-top:14px;
+      padding-top:14px;
+      border-top:1px dashed #e3d7cf;
+    }
+    .quote{
+      padding:12px;
+      border-radius:16px;
+      border:1px solid var(--line);
+      background:#ffffffc0;
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.5;
+    }
+    .quote b{color:var(--ink)}
+
+    .memeBox{
+      margin-top:12px;
+      border:1px solid var(--line);
+      border-radius:18px;
+      overflow:hidden;
+      background:#fff;
+    }
+    .memeTop{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:10px 12px;
+      border-bottom:1px solid var(--line);
+      font-size:12px;
+      color:var(--muted);
+      background:#ffffffd0;
+    }
+
+    .meme{
+      width:100%;
+      height:auto;
+      max-height:70svh;
+      object-fit: contain;
+      background:#fff;
+      display:block;
+    }
+
+    .tiny{
+      font-size:12px;
+      color:var(--muted);
+      margin:10px 0 0;
+      line-height:1.4;
+    }
+
+    canvas{display:none}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="header">
+        <div>
+          <div class="badge">File: <b>InterpersonalAttunementReport.pdf</b> (not a pdf)</div>
+          <h1>Interpersonal Attunement Report: Cipi/Silvi/Vina/...</h1>
+          <p class="sub">
+            Official findings: our hobbies, food taste, and interests are way too aligned to be normal.
+            This is either cosmic alignment, atau otak kita lagi pakai family plan.
+          </p>
+        </div>
+        <div class="badge">Status: <b id="status">Idle</b></div>
+      </div>
+
+      <div class="body">
+        <div class="panel">
+          <div class="bar"><i id="bar"></i></div>
+          <div class="row"><span>Sync scan</span><b id="pct">0%</b></div>
+
+          <div class="log" id="log">
+            <div class="line"><span class="tag">SYS</span><span>Booting SFW mode…</span></div>
+          </div>
+
+          <button class="btn primary" id="go">Run the Scan</button>
+
+          <div class="btnrow hidden" id="actions">
+            <button class="btn" id="chaos">Add a tiny bit of chaos</button>
+            <button class="btn" id="replay">Replay</button>
+          </div>
+
+          <div class="final hidden" id="final">
+            <div class="quote">
+              <b>Happy Birthday, Cipi</b> 🥳<br>
+              Thank you for being the coolest mentor-turned-friend and for somehow having the exact same taste as me in half of life.
+              Still not over that.
+              I hope this year gives you more things you’re obsessed with, more random interests to dive into, and a lot of genuinely
+              good moments.
+            </div>
+
+            <div class="memeBox">
+              <div class="memeTop">
+                <span>Me to you</span>
+                <span id="memeStatus">Waiting for meme.jpg</span>
+              </div>
+              <img class="meme" id="meme" src="meme.jpg" alt="meme placeholder" loading="lazy" />
+            </div>
+
+            <!-- ✅ Card preview -->
+            <div class="memeBox" id="cardPreviewBox">
+              <div class="memeTop">
+                <span>Card preview</span>
+                <span id="cardStatus">Not generated</span>
+              </div>
+              <img class="meme" id="cardPreview" alt="card preview" />
+            </div>
+
+            <div class="btnrow" style="margin-top:12px;">
+              <button class="btn" id="preview">Preview Card</button>
+              <button class="btn" id="download">Download a Birthday Card (PNG)</button>
+            </div>
+
+            <p class="tiny">
+              Beyond the jokes and suspicious similarities, I’m really grateful for you. You make conversations better and days lighter.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="c" width="1080" height="1350"></canvas>
+
+ <script>
+  const el = (id)=>document.getElementById(id);
+  const status = el("status");
+  const bar = el("bar");
+  const pct = el("pct");
+  const log = el("log");
+  const go = el("go");
+  const actions = el("actions");
+  const chaos = el("chaos");
+  const replay = el("replay");
+  const final = el("final");
+  const meme = el("meme");
+  const memeStatus = el("memeStatus");
+
+  const cardPreview = el("cardPreview");
+  const cardStatus = el("cardStatus");
+
+  const lines = [
+    ["SYS", "Initializing interpersonal attunement framework… anjayy tiba-tiba jadi ilmuwan."],
+    ["SCAN", "Assessing shared hobbies… alignment level: tinggi banget. Rill kah kak?"],
+    ["SCAN", "Evaluating food preferences… correlation coefficient: mirip parah. secbowl or samyang bos."],
+    ["SCAN", "Mapping general interests across categories… sabar ya lagi diproses."],
+    ["NOTE", "Finding: interests detected in literally everything, everywhere, all at once. Anjayy ini mah bukan overlap lagi, ini satu template."],
+    ["SCAN", "Comparing overall vibe and wavelength… hasilnya terlalu stabil buat disebut kebetulan."],
+    ["OK", "Resonance confirmed. Independent thought? Diragukan. Otak? Family plan."],
+    ["CONCLUSION", "Kesimpulan sementara: suspiciously identical behavior patterns detected."],
+    ["SYS", "Switching to birthday mode… sebelum ini berubah jadi skripsi 40 halaman 🎂"],
+    ["OBS","Fly By Midnight detected. We stan. Titik. NO debat."],
+    ["OBS","Also, both of us lowkey obsessed with the same random niche things. Keren banget sih, tapi serem juga. Kita ini kembar terpisah yang baru ketemu di usia 20-an?"],
+    ["WARN","Panelboard digabung ya kak..."]
+  ];
+
+  const chaosLines = [
+    ["SCAN", "Energy sync check… hasilnya stabil tanpa drama."],
+    ["NOTE", "Mutual hyperfixation index meningkat lagi. Kok bisa pas terus sih."],
+    ["ERROR", "System attempted to find differences… none significant."],
+    ["SYS", "Adjusting reality slightly so this doesn’t look scripted."],
+    ["OK", "Conclusion: standard tinggi, taste solid, no notes."],
+    ["ANALYSIS", "Preferred male archetype comparison in progress… alignment confirmed."]
+  ];
+
+  let running=false, progress=0, idx=0;
+
+  function addLine(tag, text){
+    const row = document.createElement("div");
+    row.className = "line";
+    row.innerHTML = `<span class="tag">${tag}</span><span>${text}</span>`;
+    log.appendChild(row);
+    log.scrollTop = log.scrollHeight;
+  }
+
+  function setProgress(p){
+    progress = Math.max(0, Math.min(100, p));
+    bar.style.width = progress + "%";
+    pct.textContent = progress + "%";
+  }
+
+  function reset(){
+    running=false; idx=0; setProgress(0);
+    status.textContent="Idle";
+    log.innerHTML = `<div class="line"><span class="tag">SYS</span><span>Booting SFW mode…</span></div>`;
+    go.classList.remove("hidden");
+    actions.classList.add("hidden");
+    final.classList.add("hidden");
+    window.scrollTo({ top: 0, behavior: "instant" });
+
+    cardStatus.textContent = "Not generated";
+    cardPreview.removeAttribute("src");
+  }
+
+  async function runScan(){
+    if(running) return;
+    running=true;
+    status.textContent="Scanning";
+    go.classList.add("hidden");
+    actions.classList.add("hidden");
+    final.classList.add("hidden");
+
+    while(idx < lines.length){
+      const [t, msg] = lines[idx];
+      addLine(t, msg);
+      setProgress(Math.min(100, progress + (10 + Math.floor(Math.random()*9))));
+      idx++;
+      await new Promise(r=>setTimeout(r, 520 + Math.random()*360));
+    }
+
+    setProgress(100);
+    status.textContent="Complete";
+    actions.classList.remove("hidden");
+    final.classList.remove("hidden");
+
+    setTimeout(()=>{
+      final.scrollIntoView({ behavior:"smooth", block:"start" });
+    }, 60);
+
+    running=false;
+  }
+
+  go.addEventListener("click", runScan);
+
+  chaos.addEventListener("click", ()=>{
+    const pick = chaosLines[Math.floor(Math.random()*chaosLines.length)];
+    addLine(pick[0], pick[1]);
+    if(progress < 100) setProgress(Math.min(100, progress + 2));
+  });
+
+  replay.addEventListener("click", reset);
+
+  meme.addEventListener("load", ()=> memeStatus.textContent = "Loaded ✅");
+  meme.addEventListener("error", ()=> memeStatus.textContent = "Not found (add meme.jpg)");
+
+  // ---------- Card generator ----------
+  const CARD_IMAGE_SRC = "WOW.JPG"; // put this in same folder; or change to "meme.jpg"
+
+  function loadImage(src){
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => resolve(img);
+      img.onerror = reject;
+      img.src = src;
+    });
+  }
+
+ async function generateCardDataURL(){
+  const canvas = el("c");
+  const ctx = canvas.getContext("2d");
+  const W = canvas.width, H = canvas.height;
+
+  // helpers
+  function blob(x,y,r, color){
+    const rad = ctx.createRadialGradient(x,y,0,x,y,r);
+    rad.addColorStop(0, color);
+    rad.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = rad;
+    ctx.beginPath();
+    ctx.arc(x,y,r,0,Math.PI*2);
+    ctx.fill();
+  }
+  function roundRectPath(x,y,w,h,r){
+    ctx.beginPath();
+    ctx.moveTo(x+r, y);
+    ctx.arcTo(x+w, y, x+w, y+h, r);
+    ctx.arcTo(x+w, y+h, x, y+h, r);
+    ctx.arcTo(x, y+h, x, y, r);
+    ctx.arcTo(x, y, x+w, y, r);
+    ctx.closePath();
+  }
+  function wrapText(text, maxWidth){
+    const words = text.split(/\s+/);
+    const out = [];
+    let line = "";
+    for (const w of words){
+      const test = line ? line + " " + w : w;
+      if (ctx.measureText(test).width <= maxWidth){
+        line = test;
+      } else {
+        if (line) out.push(line);
+        line = w;
+      }
+    }
+    if (line) out.push(line);
+    return out;
+  }
+  function loadImage(src){
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => resolve(img);
+      img.onerror = reject;
+      img.src = src;
+    });
+  }
+  function drawImageCover(img, x, y, w, h, r){
+    ctx.save();
+    roundRectPath(x,y,w,h,r);
+    ctx.clip();
+    const iw = img.width, ih = img.height;
+    const scale = Math.max(w/iw, h/ih);
+    const nw = iw * scale;
+    const nh = ih * scale;
+    const nx = x + (w - nw)/2;
+    const ny = y + (h - nh)/2;
+    ctx.drawImage(img, nx, ny, nw, nh);
+    ctx.restore();
+  }
+
+  // background
+  const g = ctx.createLinearGradient(0,0,W,H);
+  g.addColorStop(0, "#F7F3EE");
+  g.addColorStop(0.55, "#F9F6F2");
+  g.addColorStop(1, "#F4EEE8");
+  ctx.fillStyle = g;
+  ctx.fillRect(0,0,W,H);
+
+  blob(240, 240, 420, "rgba(231,183,176,.45)");
+  blob(W-220, 260, 520, "rgba(185,200,218,.45)");
+  blob(W/2, H-240, 600, "rgba(191,203,191,.42)");
+
+  // card frame
+  const pad = 88;
+  const x = pad, y = 160, cw = W - pad*2, ch = H - 320;
+  const R = 56;
+
+  ctx.fillStyle = "rgba(255,255,255,.90)";
+  ctx.strokeStyle = "rgba(231,222,214,1)";
+  ctx.lineWidth = 3;
+  roundRectPath(x,y,cw,ch,R);
+  ctx.fill();
+  ctx.stroke();
+
+  // layout constants
+  const innerPad = 64;
+  const contentX = x + innerPad;
+  const contentW = cw - innerPad*2;
+
+  // ---------- FULL-WIDTH HEADER ----------
+  const headerTop = y + innerPad;
+  ctx.fillStyle = "#2F2B2A";
+  ctx.textAlign = "left";
+  ctx.textBaseline = "alphabetic";
+
+  // Happy Birthday (spans the card)
+  ctx.font = "900 102px system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial";
+  ctx.fillText("Happy Birthday,", contentX, headerTop + 96);
+
+  // Name below it (still full width)
+  ctx.font = "900 130px system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial";
+  ctx.fillText("Cipi", contentX, headerTop + 236);
+
+  // header spacing
+  const headerBottom = headerTop + 270;
+
+  // ---------- TWO COLUMNS BELOW HEADER ----------
+  const colGap = 46;
+  const rightColW = 360;
+  const leftColW = contentW - colGap - rightColW;
+
+  const leftX = contentX;
+  const rightX = contentX + leftColW + colGap;
+
+  // photo box (right)
+  const photoW = rightColW;
+  const photoH = 560;      // a bit taller now that header moved up
+  const photoR = 36;
+  const photoY = headerBottom + 30;
+
+  ctx.fillStyle = "rgba(255,255,255,.96)";
+  ctx.strokeStyle = "rgba(231,222,214,1)";
+  ctx.lineWidth = 3;
+  roundRectPath(rightX, photoY, photoW, photoH, photoR);
+  ctx.fill();
+  ctx.stroke();
+
+  try{
+    const img = await loadImage("WOW.JPG"); // change to "meme.jpg" if you want to use the meme instead
+    drawImageCover(img, rightX, photoY, photoW, photoH, photoR);
+  } catch (e){
+    ctx.fillStyle = "rgba(110,103,100,.75)";
+    ctx.font = "700 28px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("drop WOW.JPG here", rightX + photoW/2, photoY + photoH/2);
+    ctx.textAlign = "left";
+    ctx.textBaseline = "alphabetic";
+  }
+
+  // footer + from line reserved space
+  const footerLineY = y + ch - 70;
+  const fromLineY   = y + ch - 32;
+
+  // body copy (left)
+  const bodyText =
+    "Thank you for being the coolest mentor-turned-friend and for somehow having the exact same taste as me in half of life. Still not over that. " +
+    "I hope this year gives you more things you’re obsessed with, more random interests to dive into, and a lot of genuinely good moments.\n\n" +
+    "Beyond the jokes and suspicious similarities, I’m really grateful for you. You make conversations better and days lighter.";
+
+  const bodyX = leftX;
+  const bodyY = headerBottom + 36;
+
+  const bodyBottomLimit = footerLineY - 34; // keep clear of footer + from line
+  const maxHeight = bodyBottomLimit - bodyY;
+
+  let fontSize = 36;
+  let wrapped = [];
+  const lineHeight = () => Math.round(fontSize * 1.5);
+
+  while (fontSize >= 24){
+    ctx.font = `650 ${fontSize}px system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial`;
+    wrapped = [];
+    const paras = bodyText.split("\n");
+    for (let pi=0; pi<paras.length; pi++){
+      const para = paras[pi].trim();
+      if (!para){ wrapped.push(""); continue; }
+      wrapped.push(...wrapText(para, leftColW));
+      if (pi < paras.length-1) wrapped.push("");
+    }
+    const needed = wrapped.length * lineHeight();
+    if (needed <= maxHeight) break;
+    fontSize -= 2;
+  }
+
+  // clip body area so it NEVER hits footer
+  ctx.save();
+  ctx.beginPath();
+  const clipTopPad = 18;
+  ctx.rect(bodyX, bodyY - clipTopPad, leftColW, maxHeight + clipTopPad + 10);
+  ctx.clip();
+
+  ctx.fillStyle = "#6E6764";
+  ctx.font = `650 ${fontSize}px system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial`;
+
+  let ty = bodyY + 10;
+  for (const line of wrapped){
+    if (line === ""){
+      ty += Math.round(lineHeight() * 0.6);
+      continue;
+    }
+    ctx.fillText(line, bodyX, ty);
+    ty += lineHeight();
+  }
+  ctx.restore();
+
+  // footer
+  ctx.fillStyle = "rgba(47,43,42,.62)";
+  ctx.font = "800 28px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace";
+  ctx.fillText("From Jein", contentX, footerLineY);
+
+  // from line (right aligned, cute)
+  ctx.fillStyle = "rgba(47,43,42,.55)";
+  ctx.font = "800 28px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace";
+  ctx.textAlign = "right";
+  ctx.textBaseline = "alphabetic";
+
+  ctx.textAlign = "left";
+
+  return canvas.toDataURL("image/png");
+}
+
+
+
+  el("preview").addEventListener("click", async ()=>{
+    cardStatus.textContent = "Generating…";
+    try{
+      const url = await generateCardDataURL();
+      cardPreview.src = url;
+      cardStatus.textContent = "Preview ready ✅";
+      el("cardPreviewBox").scrollIntoView({ behavior:"smooth", block:"start" });
+    } catch (e){
+      console.error(e);
+      cardStatus.textContent = "Failed ❌";
+    }
+  });
+
+  el("download").addEventListener("click", async ()=>{
+    cardStatus.textContent = "Generating…";
+    try{
+      const url = await generateCardDataURL();
+      cardPreview.src = url;
+      cardStatus.textContent = "Ready ✅";
+
+      const a = document.createElement("a");
+      a.download = "happy-birthday-cipi-card.png";
+      a.href = url;
+      a.click();
+    } catch (e){
+      console.error(e);
+      cardStatus.textContent = "Failed ❌";
+    }
+  });
+
+  reset();
+</script>
+
+</body>
+</html>
